@@ -283,6 +283,16 @@
 
 
     /* Media */
+    .bench-feature { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; margin-bottom: 20px; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); }
+    .bench-feature:hover { border-color: var(--amber-hot); box-shadow: var(--amber-glow-soft); }
+    .bench-feature img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .bench-feature figcaption { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+    .bench-feature figcaption h3 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 10px; }
+    .bench-feature figcaption p { color: var(--text-muted); font-size: 0.95rem; }
+    .footer-logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding-bottom: 28px; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); }
+    .footer-logos img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: var(--radius-md); }
+    @media (max-width: 860px) { .bench-feature { grid-template-columns: 1fr; } .footer-logos { grid-template-columns: 1fr; } }
+
     .media-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .media-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); }
     .media-card:hover { transform: translateY(-4px); border-color: var(--amber-hot); box-shadow: var(--amber-glow-soft); }
@@ -872,6 +882,14 @@
         Oscilloscope diagnostics, and mechanical transport teardowns.
       </p>
 
+      <figure class="bench-feature">
+        <img src="assets/Bench.jpg" alt="Dimitris at the Nicosia home bench, soldering inside an open tape deck with an oscilloscope, multimeter and magnifier lamp behind him" width="1195" height="896" loading="lazy">
+        <figcaption>
+          <h3>The Nicosia Home Bench</h3>
+          <p>Oscilloscope, multimeter, soldering station and a good magnifier lamp: everything needed to trace a fault and calibrate a vintage deck or turntable.</p>
+        </figcaption>
+      </figure>
+
       <div class="media-grid">
         <div class="media-card">
           <div class="media-thumb">
@@ -1073,6 +1091,10 @@
           <strong style="color: var(--text-main);">Specialties</strong>
           <p style="margin-top: 6px;">Tape Decks · Turntables · Dansette · Bush Radio · Denon · Nakamichi · Technics · Kenwood · Rotel · Onkyo · Yamaha · B&amp;W</p>
         </div>
+      </div>
+      <div class="footer-logos">
+        <img src="assets/dkelectronics_1.jpg" alt="DK Electronics, vintage electronics repair: Bush radio and vinyl record logo" width="1600" height="1067" loading="lazy">
+        <img src="assets/dkelectronics_2.jpg" alt="DK Electronics badge: Bush radio and Dansette record player, radios, record players, Dansettes and more" width="1600" height="1067" loading="lazy">
       </div>
       <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
         <span>© 2026 Dimitris Karatzas (5B4ZC). All rights reserved.</span>
