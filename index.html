@@ -289,9 +289,9 @@
     .bench-feature figcaption { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
     .bench-feature figcaption h3 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 10px; }
     .bench-feature figcaption p { color: var(--text-muted); font-size: 0.95rem; }
-    .footer-logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding-bottom: 28px; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); }
-    .footer-logos img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: var(--radius-md); }
-    @media (max-width: 860px) { .bench-feature { grid-template-columns: 1fr; } .footer-logos { grid-template-columns: 1fr; } }
+    .hero-logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .hero-logos img { display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto; border-radius: var(--radius-md); border: 1px solid var(--border-light); }
+    @media (max-width: 860px) { .bench-feature { grid-template-columns: 1fr; } }
 
     .media-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .media-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); }
@@ -332,6 +332,7 @@
     /* ===== Workshop photo banner ===== */
     .bench-photo-section { padding: 0; margin-top: 56px; }
     .bench-photo {
+      --bench-photo: url("assets/Bench/Bench.jpg");
       position: relative; min-height: 520px; display: flex; align-items: flex-end;
       background-image: var(--bench-photo); background-size: cover; background-position: center 35%;
       border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);
@@ -469,7 +470,7 @@
           Electronics Engineer maintaining and restoring classic cassette tape decks and turntables since 1989. Operating from his home bench in Nicosia from Winter through Spring.
         </p>
         <div class="hero-cta-group">
-          <button class="btn btn-primary" onclick="openModal('bookingModal')">Reserve Winter/Spring Bench</button>
+          <button class="btn btn-primary" onclick="openModal('bookingModal')">Reserve Bench</button>
           <button class="btn btn-outline" onclick="openModal('calibrationModal')">Calibration Protocol</button>
           <a href="#services" class="btn btn-outline">Bench Services</a>
           <a href="#contact" class="btn btn-outline">Contact</a>
@@ -526,17 +527,9 @@
           </div>
         </div>
 
-        <div class="season-box">
-          <div class="season-label">
-            <span>Seasonal Schedule</span>
-            <span style="color: var(--amber);">Winter – Spring Bench Open</span>
-          </div>
-          <div class="season-split">
-            <div class="season-item active-season">
-              <strong>Winter → Spring</strong>
-              <span>Home Audio Bench · Nicosia, Cyprus</span>
-            </div>
-          </div>
+        <div class="hero-logos">
+          <img src="assets/dkelectronics_1.jpg" alt="DK Electronics, vintage electronics repair: Bush radio and vinyl record logo" width="1600" height="1067" loading="lazy">
+          <img src="assets/dkelectronics_2.jpg" alt="DK Electronics badge: Bush radio and Dansette record player, radios, record players, Dansettes and more" width="1600" height="1067" loading="lazy">
         </div>
       </div>
     </div>
@@ -1091,10 +1084,6 @@
           <strong style="color: var(--text-main);">Specialties</strong>
           <p style="margin-top: 6px;">Tape Decks · Turntables · Dansette · Bush Radio · Denon · Nakamichi · Technics · Kenwood · Rotel · Onkyo · Yamaha · B&amp;W</p>
         </div>
-      </div>
-      <div class="footer-logos">
-        <img src="assets/dkelectronics_1.jpg" alt="DK Electronics, vintage electronics repair: Bush radio and vinyl record logo" width="1600" height="1067" loading="lazy">
-        <img src="assets/dkelectronics_2.jpg" alt="DK Electronics badge: Bush radio and Dansette record player, radios, record players, Dansettes and more" width="1600" height="1067" loading="lazy">
       </div>
       <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
         <span>© 2026 Dimitris Karatzas (5B4ZC). All rights reserved.</span>
