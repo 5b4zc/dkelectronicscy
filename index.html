@@ -1107,12 +1107,17 @@
         <span>Tel: <a href="tel:+35799408967">+357-994-089-67</a></span>
       </div>
       <form onsubmit="submitForm(event)">
+        <input type="hidden" name="access_key" value="5c3fd4e3-a67b-4f7b-8d01-0d86d24d5ddc">
+        <input type="hidden" name="subject" value="New Reserve Bench request from dkelectronics website">
+        <input type="hidden" name="from_name" value="DK Electronics website">
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
         <div style="display: grid; gap: 14px;">
-          <input class="field" type="text" placeholder="Your Name" required>
-          <input class="field" type="email" placeholder="Email or Phone" required>
-          <input class="field" type="text" placeholder="Brand & Model" required>
-          <textarea class="field" rows="3" placeholder="Describe your tape deck or turntable..." required></textarea>
-          <button type="submit" class="btn btn-primary">Send Message to Dimitris</button>
+          <input class="field" type="text" name="name" placeholder="Your Name" required>
+          <input class="field" type="text" name="contact" placeholder="Email or Phone" required>
+          <input class="field" type="text" name="brand_model" placeholder="Brand & Model" required>
+          <textarea class="field" name="message" rows="3" placeholder="Describe your tape deck or turntable..." required></textarea>
+          <button type="submit" class="btn btn-primary" id="formBtn">Send Message to Dimitris</button>
+          <p id="formStatus" role="status" style="font-size: 0.9rem; min-height: 1.2em; margin: 0;"></p>
         </div>
       </form>
     </div>
@@ -1202,11 +1207,36 @@
       filterTable('all', document.getElementById('btn-all'));
     }
 
-    function submitForm(e) {
+    async function submitForm(e) {
       e.preventDefault();
-      alert('Thank you! Your inquiry for Dimitris Karatzas (5B4ZC) has been recorded.');
-      closeModal('bookingModal');
-      e.target.reset();
+      const form = e.target;
+      const btn = document.getElementById('formBtn');
+      const status = document.getElementById('formStatus');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      status.style.color = 'var(--text-muted)';
+      status.textContent = '';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          status.style.color = '#7dffa8';
+          status.textContent = 'Thank you! Your message was sent. Dimitris will contact you soon.';
+          form.reset();
+        } else {
+          throw new Error(data.message || 'Send failed');
+        }
+      } catch (err) {
+        status.style.color = '#ff6b60';
+        status.textContent = 'Sorry, the message could not be sent. Please email dkelectronicscy@gmail.com or call +357-994-089-67.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Message to Dimitris';
+      }
     }
 
     function setLang(lang, btn) {
